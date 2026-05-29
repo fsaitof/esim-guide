@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eSIM 設定ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  :root {
+    --primary: #a82124;
+    --primary-light: #c92a2d;
+    --primary-dark: #8a1a1c;
+    --primary-bg: #fdf3f3;
+    --primary-border: #f5c6c7;
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --text-light: #999;
+    --bg: #ffffff;
+    --surface: #f8f8f8;
+    --border: #e5e5e5;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: var(--primary);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 3px 14px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  /* ===== LANG SWITCHER ===== */
+  .lang-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .lang-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .lang-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+
+  /* ===== OS TABS ===== */
+  .os-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .os-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 12px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .os-tab.active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .os-tab svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ===== STEPS SECTION ===== */
+  .steps-section { display: none; }
+  .steps-section.visible { display: block; }
+
+  /* ===== NOTICE ===== */
+  .notice {
+    display: flex;
+    gap: 10px;
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    font-size: 13px;
+    color: #78350f;
+    margin-bottom: 22px;
+    line-height: 1.65;
+  }
+  .notice-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+  /* ===== ACCORDION ===== */
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .accordion-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .accordion-btn:hover { background: var(--surface); }
+  .accordion-btn.open { background: var(--primary-bg); color: var(--primary); }
+
+  .accordion-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    transition: background 0.15s;
+  }
+  .accordion-btn.open .accordion-icon {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .accordion-btn.open .accordion-icon svg { color: #fff; }
+
+  .accordion-label { flex: 1; }
+
+  .accordion-arrow {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--text-light);
+    transition: transform 0.25s;
+  }
+  .accordion-btn.open .accordion-arrow { transform: rotate(180deg); color: var(--primary); }
+
+  /* Content */
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .accordion-content.open { max-height: 9999px; }
+
+  .accordion-inner {
+    border-top: 1px solid var(--border);
+    padding: 20px 18px;
+    background: #fff;
+  }
+
+  /* Steps inside accordion */
+  .step-list { list-style: none; }
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .step-body {}
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .step-desc code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--primary);
+  }
+
+  /* Image placeholder */
+  .step-image {
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .step-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* placeholder box shown when no src is set */
+  .step-image.placeholder {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12px;
+  }
+  .step-image.placeholder::before {
+    content: '🖼';
+    display: block;
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  /* Error section styling */
+  .error-list { list-style: none; }
+  .error-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .error-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .error-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .error-title::before { content: '✕'; font-weight: 700; }
+  .error-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .error-solution {
+    margin-top: 8px;
+    background: var(--primary-bg);
+    border-left: 3px solid var(--primary);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .error-solution strong { color: var(--primary); }
+  .error-image {
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .error-image img { width: 100%; height: auto; display: block; }
+  .error-image.placeholder {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12px;
+  }
+  .error-image.placeholder::before {
+    content: '🖼';
+    display: block;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  /* ===== SUPPORT ===== */
+  .support-box {
+    margin-top: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .support-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+  .support-link {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    padding: 11px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .support-link:hover { background: var(--primary-dark); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .header { padding: 22px 16px 20px; }
+    .container { padding: 20px 12px 50px; }
+    .os-tab { font-size: 13px; padding: 11px 8px; }
+    .accordion-btn { padding: 14px 14px; font-size: 13px; }
+    .accordion-inner { padding: 16px 14px; }
+  }
+
+  /* ===== LANG VISIBILITY ===== */
+  [data-lang] { display: none; }
+  .lang-ja [data-lang="ja"],
+  .lang-en [data-lang="en"],
+  .lang-zh [data-lang="zh"],
+  .lang-ko [data-lang="ko"] { display: block; }
+  span[data-lang], li[data-lang] { display: none; }
+  .lang-ja span[data-lang="ja"], .lang-ja li[data-lang="ja"],
+  .lang-en span[data-lang="en"], .lang-en li[data-lang="en"],
+  .lang-zh span[data-lang="zh"], .lang-zh li[data-lang="zh"],
+  .lang-ko span[data-lang="ko"], .lang-ko li[data-lang="ko"] { display: inline; }
+  li[data-lang].block-li { display: none; }
+  .lang-ja li[data-lang="ja"].block-li,
+  .lang-en li[data-lang="en"].block-li,
+  .lang-zh li[data-lang="zh"].block-li,
+  .lang-ko li[data-lang="ko"].block-li { display: flex; }
+  div[data-lang].block { display: none; }
+  .lang-ja div[data-lang="ja"].block,
+  .lang-en div[data-lang="en"].block,
+  .lang-zh div[data-lang="zh"].block,
+  .lang-ko div[data-lang="ko"].block { display: block; }
+
+
+</head>
+<body class="lang-ja">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">eSIM</div>
+  <h1>
+    <span data-lang="ja">eSIM 設定ガイド</span>
+    <span data-lang="en">eSIM Setup Guide</span>
+    <span data-lang="zh">eSIM 设置指南</span>
+    <span data-lang="ko">eSIM 설정 가이드</span>
+  </h1>
+  <p>
+    <span data-lang="ja">ご購入いただいたeSIMの設定方法をご案内します</span>
+    <span data-lang="en">Step-by-step instructions to activate your eSIM</span>
+    <span data-lang="zh">为您提供 eSIM 激活步骤说明</span>
+    <span data-lang="ko">구매하신 eSIM 설정 방법을 안내해 드립니다</span>
+  </p>
+</div>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('ja',this)">日本語</button>
+  <button class="lang-btn" onclick="setLang('en',this)">English</button>
+  <button class="lang-btn" onclick="setLang('zh',this)">中文</button>
+  <button class="lang-btn" onclick="setLang('ko',this)">한국어</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- OS TABS -->
+  <div class="os-tabs">
+    <button class="os-tab active" data-os="ios" onclick="setOS('ios',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      iPhone (iOS)
+    </button>
+    <button class="os-tab" data-os="android" onclick="setOS('android',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.99.99 0 0 1-.99.99H7.467a.99.99 0 0 1-.99-.99V8.66c0-.547.443-.99.99-.99h9.066c.547 0 .99.443.99.99v6.681zm-9.056-9.9 1.05-1.871a.22.22 0 0 0-.082-.298.22.22 0 0 0-.298.082L8.04 5.29a6.545 6.545 0 0 0-2.618 1.12h9.156a6.544 6.544 0 0 0-2.618-1.12L10.863 3.354a.22.22 0 0 0-.298-.082.22.22 0 0 0-.082.298l1.05 1.871H8.467zM6.377 7.657H4.99a.99.99 0 0 0-.99.99v3.3c0 .547.443.99.99.99h1.387V7.657zm11.246 0h-1.387v5.28h1.387c.547 0 .99-.443.99-.99v-3.3a.99.99 0 0 0-.99-.99zm-7.16 7.673c0 .547.443.99.99.99s.99-.443.99-.99V14.34h-1.98v.99zm3.96 0c0 .547.443.99.99.99s.99-.443.99-.99V14.34h-1.98v.99zm-1.98-6.283a.495.495 0 1 0 0-.99.495.495 0 0 0 0 .99zm1.98 0a.495.495 0 1 0 0-.99.495.495 0 0 0 0 .99z"/></svg>
+      Android
+    </button>
+  </div>
+
+  <!-- ========== iOS SECTION ========== -->
+  <div class="steps-section visible" data-os="ios">
+
+    <div class="notice">
+      <span class="notice-icon">⚠️</span>
+      <span>
+        <span data-lang="ja">eSIMの設定は<strong>渡航前（日本国内）</strong>に行うことを強くお勧めします。現地では通信が不安定な場合があります。</span>
+        <span data-lang="en">We strongly recommend setting up your eSIM <strong>before your trip (while in Japan)</strong>. Connectivity may be unstable at your destination.</span>
+        <span data-lang="zh">强烈建议在<strong>出行前（日本境内）</strong>完成 eSIM 设置。目的地的网络连接可能不稳定。</span>
+        <span data-lang="ko">eSIM 설정은 <strong>출국 전(일본 내)</strong>에 하시길 강력히 권장합니다. 현지에서는 통신이 불안정할 수 있습니다.</span>
+      </span>
+    </div>
+
+    <!-- Accordion 1: QR -->
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        <span class="accordion-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3m0 4h4m-4-4v4m4-4h-4v4"/></svg>
+        </span>
+        <span class="accordion-label">
+          <span data-lang="ja">QRコードをスキャンして設定する</span>
+          <span data-lang="en">Set up with QR Code</span>
+          <span data-lang="zh">使用二维码设置</span>
+          <span data-lang="ko">QR 코드로 설정하기</span>
+        </span>
+        <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner">
+          <ol class="step-list">
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">「設定」アプリを開く</div>
+                <div class="step-desc">ホーム画面から<code>設定</code>アプリをタップします。</div>
+                <!-- 画像を設定する場合は下の src="" を画像URLまたはファイルパスに変更してください -->
+                <div class="step-image placeholder">ここに画像を設定してください（設定画面のスクリーンショット）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Open Settings</div>
+                <div class="step-desc">Tap the <code>Settings</code> app from your Home Screen.</div>
+                <div class="step-image placeholder">Add image here (screenshot of Settings)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">打开「设置」</div>
+                <div class="step-desc">在主屏幕点击<code>设置</code>应用。</div>
+                <div class="step-image placeholder">请在此处添加图片（设置截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">「설정」 앱 열기</div>
+                <div class="step-desc">홈 화면에서 <code>설정</code> 앱을 탭합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (설정 스크린샷)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「モバイル通信」→「eSIMを追加」をタップ</div>
+                <div class="step-desc">設定メニューから<code>モバイル通信</code>を選択し、<code>eSIMを追加</code>をタップします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（モバイル通信画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Tap "Cellular" → "Add eSIM"</div>
+                <div class="step-desc">Select <code>Cellular</code> from Settings, then tap <code>Add eSIM</code>.</div>
+                <div class="step-image placeholder">Add image here (Cellular settings screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">点击「蜂窝网络」→「添加 eSIM」</div>
+                <div class="step-desc">在设置中选择<code>蜂窝网络</code>，然后点击<code>添加 eSIM</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片（蜂窝网络设置截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「셀룰러」→「eSIM 추가」 탭</div>
+                <div class="step-desc">설정에서 <code>셀룰러</code>를 선택하고 <code>eSIM 추가</code>를 탭합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (셀룰러 설정 화면)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">「QRコードを使用」を選択してスキャン</div>
+                <div class="step-desc">メールに記載されたQRコードをカメラで読み取ります。別のデバイスにQRコードを表示してスキャンしてください。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（QRコードスキャン画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Select "Use QR Code" and scan</div>
+                <div class="step-desc">Scan the QR code from your email. Display it on another device and scan it.</div>
+                <div class="step-image placeholder">Add image here (QR code scan screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">选择「使用二维码」并扫描</div>
+                <div class="step-desc">扫描邮件中的二维码。请在另一台设备上显示二维码后进行扫描。</div>
+                <div class="step-image placeholder">请在此处添加图片（二维码扫描截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">「QR 코드 사용」선택 후 스캔</div>
+                <div class="step-desc">이메일의 QR 코드를 카메라로 스캔합니다. 다른 기기에 QR 코드를 표시하고 스캔하세요.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (QR 코드 스캔 화면)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">「続ける」をタップして完了</div>
+                <div class="step-desc">画面の案内に従い「続ける」をタップします。プラン名を設定する場合は任意の名前（例：<code>海外用</code>）を入力してください。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（完了画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Tap "Continue" to finish</div>
+                <div class="step-desc">Follow the prompts and tap "Continue". If asked to name the plan, enter any name (e.g. <code>Travel SIM</code>).</div>
+                <div class="step-image placeholder">Add image here (completion screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">点击「继续」完成</div>
+                <div class="step-desc">按照屏幕提示点击「继续」。如需命名套餐，输入任意名称（如<code>出行SIM</code>）。</div>
+                <div class="step-image placeholder">请在此处添加图片（完成截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">「계속」을 탭하여 완료</div>
+                <div class="step-desc">안내에 따라 「계속」을 탭합니다. 요금제 이름 설정 시 원하는 이름(예: <code>해외용</code>)을 입력하세요.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (완료 화면)</div>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion 2: Manual -->
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        <span class="accordion-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 12h5M8 15h6"/></svg>
+        </span>
+        <span class="accordion-label">
+          <span data-lang="ja">手動でコードを入力して設定する</span>
+          <span data-lang="en">Set up by entering code manually</span>
+          <span data-lang="zh">手动输入代码设置</span>
+          <span data-lang="ko">코드를 수동 입력하여 설정하기</span>
+        </span>
+        <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner">
+          <ol class="step-list">
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">「設定」→「モバイル通信」→「eSIMを追加」</div>
+                <div class="step-desc">設定アプリから<code>モバイル通信</code>を開き、<code>eSIMを追加</code>をタップします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Settings → Cellular → Add eSIM</div>
+                <div class="step-desc">Open <code>Cellular</code> from Settings and tap <code>Add eSIM</code>.</div>
+                <div class="step-image placeholder">Add image here</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">设置 → 蜂窝网络 → 添加 eSIM</div>
+                <div class="step-desc">从设置打开<code>蜂窝网络</code>，点击<code>添加 eSIM</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">설정 → 셀룰러 → eSIM 추가</div>
+                <div class="step-desc">설정에서 <code>셀룰러</code>를 열고 <code>eSIM 추가</code>를 탭합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「詳細情報を手動で入力」をタップ</div>
+                <div class="step-desc">QRコードスキャン画面の下部にある<code>詳細情報を手動で入力</code>をタップします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（手動入力ボタン）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Tap "Enter Details Manually"</div>
+                <div class="step-desc">At the bottom of the QR scan screen, tap <code>Enter Details Manually</code>.</div>
+                <div class="step-image placeholder">Add image here (manual entry button)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">点击「手动输入详细信息」</div>
+                <div class="step-desc">在二维码扫描页面底部点击<code>手动输入详细信息</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片（手动输入按钮）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「세부 정보 수동 입력」 탭</div>
+                <div class="step-desc">QR 스캔 화면 하단의 <code>세부 정보 수동 입력</code>을 탭합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (수동 입력 버튼)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">認証コードを入力する</div>
+                <div class="step-desc">メールに記載されている<code>SM-DP+アドレス</code>と<code>アクティベーションコード</code>を正確に入力してください。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（コード入力画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Enter the activation code</div>
+                <div class="step-desc">Enter the <code>SM-DP+ Address</code> and <code>Activation Code</code> from your email exactly as shown.</div>
+                <div class="step-image placeholder">Add image here (code entry screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">输入激活码</div>
+                <div class="step-desc">请准确输入邮件中提供的<code>SM-DP+地址</code>和<code>激活码</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片（代码输入截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">인증 코드 입력</div>
+                <div class="step-desc">이메일에 기재된 <code>SM-DP+ 주소</code>와 <code>활성화 코드</code>를 정확하게 입력하세요.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (코드 입력 화면)</div>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion 3: Error iOS -->
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        <span class="accordion-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </span>
+        <span class="accordion-label">
+          <span data-lang="ja">エラーが出た</span>
+          <span data-lang="en">Error troubleshooting</span>
+          <span data-lang="zh">出现错误</span>
+          <span data-lang="ko">오류가 발생했을 때</span>
+        </span>
+        <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner">
+          <ul class="error-list">
+
+            <li class="error-item">
+              <div class="error-title">
+                <span data-lang="ja">「このeSIMは使用できません」と表示される</span>
+                <span data-lang="en">"This eSIM cannot be used"</span>
+                <span data-lang="zh">显示「此 eSIM 不可用」</span>
+                <span data-lang="ko">「이 eSIM은 사용할 수 없습니다」 표시</span>
+              </div>
+              <div class="error-desc">
+                <span data-lang="ja">端末がeSIM非対応か、キャリアロックがかかっている可能性があります。</span>
+                <span data-lang="en">Your device may not support eSIM, or it may be carrier-locked.</span>
+                <span data-lang="zh">您的设备可能不支持 eSIM，或者已被运营商锁定。</span>
+                <span data-lang="ko">기기가 eSIM을 지원하지 않거나 통신사 잠금이 걸려 있을 수 있습니다.</span>
+              </div>
+              <div class="error-solution">
+                <strong>
+                  <span data-lang="ja">対処法：</span>
+                  <span data-lang="en">Solution:</span>
+                  <span data-lang="zh">解决方法：</span>
+                  <span data-lang="ko">해결 방법：</span>
+                </strong>
+                <span data-lang="ja">ご利用のキャリア（docomo・au・SoftBank等）にSIMロック解除をご依頼ください。</span>
+                <span data-lang="en">Please contact your carrier (e.g. docomo, au, SoftBank) to unlock SIM restrictions.</span>
+                <span data-lang="zh">请联系您的运营商（如 docomo、au、SoftBank）解除 SIM 锁。</span>
+                <span data-lang="ko">이용 중인 통신사(docomo·au·SoftBank 등)에 SIM 잠금 해제를 요청하세요.</span>
+              </div>
+              <div class="error-image placeholder">ここに画像を設定してください（エラー画面）</div>
+            </li>
+
+            <li class="error-item">
+              <div class="error-title">
+                <span data-lang="ja">QRコードが読み取れない</span>
+                <span data-lang="en">Unable to scan QR code</span>
+                <span data-lang="zh">无法扫描二维码</span>
+                <span data-lang="ko">QR 코드를 스캔할 수 없음</span>
+              </div>
+              <div class="error-desc">
+                <span data-lang="ja">画面の輝度が低いか、距離が近すぎる・遠すぎる場合があります。</span>
+                <span data-lang="en">The screen brightness may be too low, or the distance may be too close or too far.</span>
+                <span data-lang="zh">屏幕亮度可能太低，或者距离太近或太远。</span>
+                <span data-lang="ko">화면 밝기가 낮거나, 거리가 너무 가깝거나 멀 수 있습니다.</span>
+              </div>
+              <div class="error-solution">
+                <strong>
+                  <span data-lang="ja">対処法：</span>
+                  <span data-lang="en">Solution:</span>
+                  <span data-lang="zh">解决方法：</span>
+                  <span data-lang="ko">해결 방법：</span>
+                </strong>
+                <span data-lang="ja">QRコードを表示する画面の輝度を最大にして、15〜20cm程度の距離でスキャンしてください。うまくいかない場合は手動入力をお試しください。</span>
+                <span data-lang="en">Set the display showing the QR code to maximum brightness and scan from about 15–20 cm. If it still fails, try manual entry.</span>
+                <span data-lang="zh">将显示二维码的屏幕亮度调至最高，在约15-20厘米处扫描。如仍无法成功，请尝试手动输入。</span>
+                <span data-lang="ko">QR 코드를 표시하는 화면의 밝기를 최대로 하고 15~20cm 거리에서 스캔하세요. 그래도 안 되면 수동 입력을 시도하세요.</span>
+              </div>
+              <div class="error-image placeholder">ここに画像を設定してください</div>
+            </li>
+
+            <li class="error-item">
+              <div class="error-title">
+                <span data-lang="ja">eSIMが追加されたが通信できない</span>
+                <span data-lang="en">eSIM added but no connection</span>
+                <span data-lang="zh">eSIM 已添加但无法联网</span>
+                <span data-lang="ko">eSIM 추가 후 통신 불가</span>
+              </div>
+              <div class="error-desc">
+                <span data-lang="ja">データローミングがオフになっている可能性があります。</span>
+                <span data-lang="en">Data Roaming may be turned off.</span>
+                <span data-lang="zh">数据漫游可能已关闭。</span>
+                <span data-lang="ko">데이터 로밍이 꺼져 있을 수 있습니다.</span>
+              </div>
+              <div class="error-solution">
+                <strong>
+                  <span data-lang="ja">対処法：</span>
+                  <span data-lang="en">Solution:</span>
+                  <span data-lang="zh">解决方法：</span>
+                  <span data-lang="ko">해결 방법：</span>
+                </strong>
+                <span data-lang="ja">設定 → モバイル通信 → 追加したeSIM → <code>データローミング</code>をオンにしてください。</span>
+                <span data-lang="en">Go to Settings → Cellular → added eSIM → turn on <code>Data Roaming</code>.</span>
+                <span data-lang="zh">前往设置 → 蜂窝网络 → 已添加的 eSIM → 开启<code>数据漫游</code>。</span>
+                <span data-lang="ko">설정 → 셀룰러 → 추가된 eSIM → <code>데이터 로밍</code> 켜기.</span>
+              </div>
+              <div class="error-image placeholder">ここに画像を設定してください（データローミング画面）</div>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /iOS -->
+
+
+  <!-- ========== Android SECTION ========== -->
+  <div class="steps-section" data-os="android">
+
+    <div class="notice">
+      <span class="notice-icon">⚠️</span>
+      <span>
+        <span data-lang="ja">機種やメーカーによってメニュー名が異なる場合があります。以下はGoogle Pixel・Samsung Galaxyを参考にした手順です。</span>
+        <span data-lang="en">Menu names may differ by manufacturer. The steps below are based on Google Pixel and Samsung Galaxy devices.</span>
+        <span data-lang="zh">因设备制造商不同，菜单名称可能有所差异。以下步骤以 Google Pixel 和 Samsung Galaxy 为参考。</span>
+        <span data-lang="ko">기기 제조사에 따라 메뉴 이름이 다를 수 있습니다. 아래는 Google Pixel·Samsung Galaxy 기준입니다.</span>
+      </span>
+    </div>
+
+    <!-- Accordion 1: QR Android -->
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        <span class="accordion-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3m0 4h4m-4-4v4m4-4h-4v4"/></svg>
+        </span>
+        <span class="accordion-label">
+          <span data-lang="ja">QRコードをスキャンして設定する</span>
+          <span data-lang="en">Set up with QR Code</span>
+          <span data-lang="zh">使用二维码设置</span>
+          <span data-lang="ko">QR 코드로 설정하기</span>
+        </span>
+        <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner">
+          <ol class="step-list">
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">「設定」→「ネットワークとインターネット」</div>
+                <div class="step-desc">設定アプリを開き、<code>ネットワークとインターネット</code>をタップします。Samsungの場合は<code>接続</code>です。</div>
+                <div class="step-image placeholder">ここに画像を設定してください</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Settings → Network & Internet</div>
+                <div class="step-desc">Open Settings and tap <code>Network & Internet</code>. On Samsung, this is <code>Connections</code>.</div>
+                <div class="step-image placeholder">Add image here</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">设置 → 网络和互联网</div>
+                <div class="step-desc">打开设置，点击<code>网络和互联网</code>。Samsung 设备为<code>连接</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">설정 → 네트워크 및 인터넷</div>
+                <div class="step-desc">설정 앱을 열고 <code>네트워크 및 인터넷</code>을 탭합니다. Samsung은 <code>연결</code>입니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「SIM」→「eSIMを追加」</div>
+                <div class="step-desc"><code>SIM</code>または<code>SIMカードの管理</code>をタップし、<code>eSIMを追加</code>または<code>+</code>ボタンをタップします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（SIM管理画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">SIM → Add eSIM</div>
+                <div class="step-desc">Tap <code>SIM</code> or <code>Manage SIM cards</code>, then tap <code>Add eSIM</code> or the <code>+</code> button.</div>
+                <div class="step-image placeholder">Add image here (SIM management screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">SIM 卡 → 添加 eSIM</div>
+                <div class="step-desc">点击<code>SIM 卡</code>或<code>管理 SIM 卡</code>，然后点击<code>添加 eSIM</code>或<code>+</code>按钮。</div>
+                <div class="step-image placeholder">请在此处添加图片（SIM 管理截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">SIM → eSIM 추가</div>
+                <div class="step-desc"><code>SIM</code> 또는 <code>SIM 카드 관리</code>를 탭하고 <code>eSIM 추가</code> 또는 <code>+</code> 버튼을 탭합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (SIM 관리 화면)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">「QRコードをスキャン」を選択</div>
+                <div class="step-desc">メールのQRコードを別のデバイスで表示し、カメラでスキャンします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（QRスキャン画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Select "Scan QR Code"</div>
+                <div class="step-desc">Display the QR code from your email on another device and scan it.</div>
+                <div class="step-image placeholder">Add image here (QR scan screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">选择「扫描二维码」</div>
+                <div class="step-desc">在另一台设备上显示邮件中的二维码并进行扫描。</div>
+                <div class="step-image placeholder">请在此处添加图片（二维码扫描截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">「QR 코드 스캔」 선택</div>
+                <div class="step-desc">다른 기기에 이메일의 QR 코드를 표시하고 스캔합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (QR 스캔 화면)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">ダウンロード後、データローミングをオン</div>
+                <div class="step-desc">「ダウンロード」をタップして完了後、<code>データローミング</code>をオンにします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（ローミング設定画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Download, then enable Data Roaming</div>
+                <div class="step-desc">Tap "Download" to complete, then turn on <code>Data Roaming</code>.</div>
+                <div class="step-image placeholder">Add image here (roaming settings screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">下载后开启数据漫游</div>
+                <div class="step-desc">点击「下载」完成后，开启<code>数据漫游</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片（漫游设置截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">다운로드 후 데이터 로밍 켜기</div>
+                <div class="step-desc">「다운로드」를 탭하여 완료 후 <code>데이터 로밍</code>을 켭니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (로밍 설정 화면)</div>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion 2: Manual Android -->
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        <span class="accordion-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 12h5M8 15h6"/></svg>
+        </span>
+        <span class="accordion-label">
+          <span data-lang="ja">手動でコードを入力して設定する</span>
+          <span data-lang="en">Set up by entering code manually</span>
+          <span data-lang="zh">手动输入代码设置</span>
+          <span data-lang="ko">코드를 수동 입력하여 설정하기</span>
+        </span>
+        <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner">
+          <ol class="step-list">
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">「eSIMを追加」画面を開く</div>
+                <div class="step-desc">設定 → ネットワークとインターネット → SIM → <code>eSIMを追加</code>をタップします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Open "Add eSIM" screen</div>
+                <div class="step-desc">Settings → Network & Internet → SIM → tap <code>Add eSIM</code>.</div>
+                <div class="step-image placeholder">Add image here</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">打开「添加 eSIM」页面</div>
+                <div class="step-desc">设置 → 网络和互联网 → SIM 卡 → 点击<code>添加 eSIM</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">「eSIM 추가」 화면 열기</div>
+                <div class="step-desc">설정 → 네트워크 및 인터넷 → SIM → <code>eSIM 추가</code> 탭.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「アクティベーションコードを入力」を選択</div>
+                <div class="step-desc">QRコードスキャン画面で<code>アクティベーションコードを入力</code>または<code>手動で入力</code>を選択します。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（手動入力選択画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Select "Enter activation code"</div>
+                <div class="step-desc">On the QR scan screen, choose <code>Enter activation code</code> or <code>Enter manually</code>.</div>
+                <div class="step-image placeholder">Add image here (manual entry selection)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">选择「输入激活码」</div>
+                <div class="step-desc">在二维码扫描页面选择<code>输入激活码</code>或<code>手动输入</code>。</div>
+                <div class="step-image placeholder">请在此处添加图片（手动输入选择截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">「활성화 코드 입력」 선택</div>
+                <div class="step-desc">QR 스캔 화면에서 <code>활성화 코드 입력</code> 또는 <code>수동 입력</code>을 선택합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (수동 입력 선택 화면)</div>
+              </div>
+            </li>
+
+            <li class="step-item block-li" data-lang="ja">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">コードを正確に入力して完了</div>
+                <div class="step-desc">メールに記載の<code>SM-DP+アドレス</code>と<code>アクティベーションコード</code>を入力し、「追加」をタップします。</div>
+                <div class="step-image placeholder">ここに画像を設定してください（コード入力画面）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="en">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Enter the code accurately and finish</div>
+                <div class="step-desc">Enter the <code>SM-DP+ address</code> and <code>activation code</code> from your email, then tap "Add".</div>
+                <div class="step-image placeholder">Add image here (code entry screen)</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="zh">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">准确输入代码并完成</div>
+                <div class="step-desc">输入邮件中的<code>SM-DP+地址</code>和<code>激活码</code>，然后点击「添加」。</div>
+                <div class="step-image placeholder">请在此处添加图片（代码输入截图）</div>
+              </div>
+            </li>
+            <li class="step-item block-li" data-lang="ko">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">코드를 정확히 입력하고 완료</div>
+                <div class="step-desc">이메일의 <code>SM-DP+ 주소</code>와 <code>활성화 코드</code>를 입력하고 「추가」를 탭합니다.</div>
+                <div class="step-image placeholder">여기에 이미지를 추가하세요 (코드 입력 화면)</div>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion 3: Error Android -->
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">
+        <span class="accordion-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </span>
+        <span class="accordion-label">
+          <span data-lang="ja">エラーが出た</span>
+          <span data-lang="en">Error troubleshooting</span>
+          <span data-lang="zh">出现错误</span>
+          <span data-lang="ko">오류가 발생했을 때</span>
+        </span>
+        <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-content">
+        <div class="accordion-inner">
+          <ul class="error-list">
+
+            <li class="error-item">
+              <div class="error-title">
+                <span data-lang="ja">「eSIMのダウンロードに失敗しました」</span>
+                <span data-lang="en">"Failed to download eSIM"</span>
+                <span data-lang="zh">「eSIM 下载失败」</span>
+                <span data-lang="ko">「eSIM 다운로드에 실패했습니다」</span>
+              </div>
+              <div class="error-desc">
+                <span data-lang="ja">Wi-Fi接続が不安定か、SIMロックがかかっている可能性があります。</span>
+                <span data-lang="en">The Wi-Fi connection may be unstable, or the device may be SIM-locked.</span>
+                <span data-lang="zh">Wi-Fi 连接可能不稳定，或设备已被 SIM 锁定。</span>
+                <span data-lang="ko">Wi-Fi 연결이 불안정하거나 SIM 잠금이 걸려 있을 수 있습니다.</span>
+              </div>
+              <div class="error-solution">
+                <strong>
+                  <span data-lang="ja">対処法：</span>
+                  <span data-lang="en">Solution:</span>
+                  <span data-lang="zh">解决方法：</span>
+                  <span data-lang="ko">해결 방법：</span>
+                </strong>
+                <span data-lang="ja">安定したWi-Fiに接続し直してから再試行してください。解決しない場合はキャリアにSIMロック解除をご依頼ください。</span>
+                <span data-lang="en">Reconnect to a stable Wi-Fi and try again. If the issue persists, contact your carrier to unlock SIM.</span>
+                <span data-lang="zh">重新连接到稳定的 Wi-Fi 后重试。若问题持续，请联系运营商解除 SIM 锁。</span>
+                <span data-lang="ko">안정적인 Wi-Fi에 다시 연결한 후 재시도하세요. 해결되지 않으면 통신사에 SIM 잠금 해제를 요청하세요.</span>
+              </div>
+              <div class="error-image placeholder">ここに画像を設定してください</div>
+            </li>
+
+            <li class="error-item">
+              <div class="error-title">
+                <span data-lang="ja">eSIM追加後、インターネットにつながらない</span>
+                <span data-lang="en">No internet after adding eSIM</span>
+                <span data-lang="zh">添加 eSIM 后无法连接互联网</span>
+                <span data-lang="ko">eSIM 추가 후 인터넷 연결 불가</span>
+              </div>
+              <div class="error-desc">
+                <span data-lang="ja">データローミングの設定がオフになっている可能性があります。</span>
+                <span data-lang="en">Data roaming settings may be turned off.</span>
+                <span data-lang="zh">数据漫游设置可能已关闭。</span>
+                <span data-lang="ko">데이터 로밍 설정이 꺼져 있을 수 있습니다.</span>
+              </div>
+              <div class="error-solution">
+                <strong>
+                  <span data-lang="ja">対処法：</span>
+                  <span data-lang="en">Solution:</span>
+                  <span data-lang="zh">解决方法：</span>
+                  <span data-lang="ko">해결 방법：</span>
+                </strong>
+                <span data-lang="ja">設定 → ネットワークとインターネット → 追加したeSIM → <code>データローミング</code>をオンにしてください。</span>
+                <span data-lang="en">Settings → Network & Internet → added eSIM → turn on <code>Data Roaming</code>.</span>
+                <span data-lang="zh">设置 → 网络和互联网 → 已添加的 eSIM → 开启<code>数据漫游</code>。</span>
+                <span data-lang="ko">설정 → 네트워크 및 인터넷 → 추가된 eSIM → <code>데이터 로밍</code> 켜기.</span>
+              </div>
+              <div class="error-image placeholder">ここに画像を設定してください（データローミング画面）</div>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /Android -->
+
+
+  <!-- SUPPORT -->
+  <div class="support-box">
+    <p>
+      <span data-lang="ja">ご不明な点がございましたら、お気軽にお問い合わせください。</span>
+      <span data-lang="en">If you have any questions, please feel free to contact us.</span>
+      <span data-lang="zh">如有任何疑问，欢迎随时联系我们。</span>
+      <span data-lang="ko">궁금한 점이 있으시면 언제든지 문의해 주세요.</span>
+    </p>
+    <a href="mailto:support@example.com" class="support-link">
+      <span data-lang="ja">📧 サポートへ問い合わせる</span>
+      <span data-lang="en">📧 Contact Support</span>
+      <span data-lang="zh">📧 联系客服</span>
+      <span data-lang="ko">📧 고객지원 문의</span>
+    </a>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  function setLang(lang, btn) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setOS(os, btn) {
+    document.querySelectorAll('.os-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.steps-section').forEach(s => s.classList.remove('visible'));
+    document.querySelector('.steps-section[data-os="' + os + '"]').classList.add('visible');
+    // close all accordions on tab switch
+    document.querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+  }
+
+  function toggleAccordion(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // close siblings in same OS section
+    const section = btn.closest('.steps-section');
+    section.querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+    section.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+    if (!isOpen) {
+      btn.classList.add('open');
+      content.classList.add('open');
+    }
+  }
+</script>
+</body>
+</html>
